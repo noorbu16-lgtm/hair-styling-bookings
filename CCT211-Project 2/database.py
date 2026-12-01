@@ -36,6 +36,19 @@ class Database:
                 customer.name,
                 customer.email,
                 customer.number])
+
+    def customer_id(self):
+        # gets the last row number
+        id = 0
+        with open(self.customer_file, "r", newline="") as file:
+            reader = csv.reader(file)
+            for row in reader:
+                id += 1
+
+        return id
+
+
+           
            
 
 
