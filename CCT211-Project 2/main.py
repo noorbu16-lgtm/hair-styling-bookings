@@ -10,7 +10,11 @@ root = Tk()
 
 class Window:
     def __init__(self, master):
+        
+        self.customer_database = Database()
 
+        self.all_appointments = {} # to ensure that impossible appointments can't be made
+        
         mainframe = Frame(master)
         mainframe.pack()
 
@@ -42,7 +46,8 @@ class Window:
         self.frame4.pack_propagate(False)
         self.frame4.place(x=0,y=0)
 
-
+        self.view_appointment_screen = Appointment_Window(self.frame4, self.all_appointments)
+        self.view_appointment_screen.pack(fill="both", expand=True)
 
         self.label_staff_portal = Label(self.frame1, text="Staff Portal", width=45, font=("Arial",20))
         self.label_staff_portal.pack(side="top")
@@ -243,6 +248,7 @@ class Window:
                 self.customer_database.add_customer(customer)
                 self.all_appointments[customer_name] = appointment
                 self.customer_screen.display_new_customer(customer)
+                self.view_appointment_screen.display_new_appointment(appointment)
 
                 self.frame1.tkraise()
 
