@@ -242,7 +242,7 @@ class Window:
                 print("your appointment has been created!")
                 self.customer_database.add_customer(customer)
                 self.all_appointments[customer_name] = appointment
-                self.customer_screen.display_customers()
+                self.customer_screen.display_new_customer(customer)
 
                 self.frame1.tkraise()
 
