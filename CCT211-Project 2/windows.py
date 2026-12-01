@@ -40,3 +40,17 @@ class Customer_Window(Frame):
                     customer.number
                 )
         )
+            
+    def display_new_customer(self, customer):
+        # when logging in a new appointment,
+        # add the new customer at the end of the treeview
+        self.customers_table.insert(
+                "",
+                "end",
+                values=(
+                    customer.id,
+                    customer.name,
+                    customer.email, 
+                    customer.number
+                )
+        )
