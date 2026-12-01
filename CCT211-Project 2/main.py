@@ -33,6 +33,10 @@ class Window:
         self.frame3.pack_propagate(False)
         self.frame3.place(x=0,y=0)
 
+        # customer screen  
+        self.customer_screen = Customer_Window(self.frame3)
+        self.customer_screen.pack(fill="both", expand=True)
+
         # view apointments
         self.frame4 = Frame(master, width=640, height=480, bg="white")
         self.frame4.pack_propagate(False)
