@@ -1,10 +1,13 @@
 import os
 import tkinter as tk
 from tkinter import ttk
-from tkinter import Label, Frame, Button, Tk, Menu, Checkbutton, Entry, OptionMenu, StringVar
+from tkinter import Label, Frame, Button, Tk, Menu, Checkbutton, Entry, OptionMenu, StringVar, messagebox
 from PIL import Image
 from appointments import Appointment
 from customers import Customer
+from database import Database
+from windows import Customer_Window
+from windows import Appointment_Window
 
 root = Tk()
 
