@@ -1,2 +1,5 @@
-Customer,Date,Phone Number,Email,Appointment,,
-jane Doe,2016-25-11,123-456-7890,janedoe@gmail.com,Hair dye,,(Example)
+id,name,email,number
+1,Emily L,emily@gmail.com,777777777
+2,Olivia P,olivia@gmail.com,777777777
+3,Sarah J,sarah@gmail.com,777777777
+4,Peppa Pigg,peppa@gmail.com, 777777777
