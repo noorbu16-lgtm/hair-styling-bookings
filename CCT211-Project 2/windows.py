@@ -1,0 +1,42 @@
+from tkinter import Frame, Button
+from tkinter import ttk
+from database import Database
+
+# window to display customer info
+class Customer_Window(Frame):
+    def __init__(self, window):
+        super().__init__(window)
+
+        self.database = Database()
+        # Treeview
+        self.customers_table = ttk.Treeview(self,
+                                  columns=["ID", "Name", "Email", "Phone"] 
+                                  )
+        # coloumn headings
+        self.customers_table.heading("ID", text="ID")
+        self.customers_table.heading("Name", text="Name")
+        self.customers_table.heading("Email", text="Email")
+        self.customers_table.heading("Phone", text="Phone")
+ 
+        self.customers_table.pack(fill="both", expand=True)
+
+        # display customers
+        self.display_customers()
+
+
+    def display_customers(self):
+
+        customers = self.database.load_customers()
+
+        for customer in customers:
+            # insert customer info into the treeview
+            self.customers_table.insert(
+                "",
+                "end",
+                values=(
+                    customer.id,
+                    customer.name,
+                    customer.email, 
+                    customer.number
+                )
+        )
