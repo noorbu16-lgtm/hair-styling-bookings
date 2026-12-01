@@ -1,3 +1,6 @@
+import os
+from tkinter import Label, Frame, Button, Tk, Menu
+from PIL import Image
 
 class Appointment:
     def __init__(self, date, time, customer, service, stylist, extra):
