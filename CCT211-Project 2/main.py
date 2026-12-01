@@ -205,6 +205,48 @@ class Window:
     def returning_customer_no(self):
         self.checkbutton_yes.deselect()
 
+    def confirm_appointment(self):
+        # get the text entered in the entry boxes
+        customer_name = self.name_entry.get()
+        customer_email = self.email_entry.get()
+        customer_number = self.phone_entry.get()
+        customer_id = self.customer_database.customer_id()
+
+        # get the service and style the cusgtomer wants
+        customer_service = self.service_combo.get()
+        customer_style = self.stylist_combo.get()
+
+        # get the date and time of the appointment
+        date_month = self.month_combo.get()
+        date_day = self.day_combo.get()
+        date_year = self.year_combo.get()
+        date_time = self.time_combo.get()
+
+        
+        # user has to input values or else an appointment wont be made
+        if not customer_name or not customer_email or not customer_number or not customer_service or not customer_style or not date_month or not date_day or not date_year or not date_time:
+            messagebox.showwarning("Please provide proper input")
+        else:
+            appointment_date = [date_month, date_day, date_year]
+            customer = Customer(customer_id, customer_name, customer_email, customer_number)
+            appointment = Appointment(appointment_date, date_time, customer,
+                                    customer_service, customer_style)
+            already_booked = False
+
+            for appointment in self.all_appointments.values():
+                if customer_style == appointment.stylist and appointment_date == appointment.date and date_time == appointment.time:
+                    messagebox.showwarning("an appointment cannot be made since this slot is already taken.")
+                    already_booked = True
+
+            if already_booked == False:
+                print("your appointment has been created!")
+                self.customer_database.add_customer(customer)
+                self.all_appointments[customer_name] = appointment
+
+                self.frame1.tkraise()
+
+
+
 
 
 window = Window(root)
