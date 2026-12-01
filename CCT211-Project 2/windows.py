@@ -54,3 +54,63 @@ class Customer_Window(Frame):
                     customer.number
                 )
         )
+class Appointment_Window(Frame):
+    def __init__(self, window, appointments):
+        super().__init__(window)
+
+        self.database = Database()
+        self.appointments = appointments
+        # Treeview
+        # show = "headings" hides the first empty column
+        self.appointments_table = ttk.Treeview(self,
+                                  columns=["Date", "Time", "Customer", "Service", "Stylist"] 
+                                  , show="headings")
+        # coloumn headings
+        self.appointments_table.heading("Date", text="Date")
+        self.appointments_table.heading("Time", text="Time")
+        self.appointments_table.heading("Customer", text="Customer")
+        self.appointments_table.heading("Service", text="Service")
+        self.appointments_table.heading("Stylist", text="Stylist")
+ 
+        self.appointments_table.pack(fill="both", expand=True)
+
+        # display appointments
+        self.display_appointments()
+
+
+    def display_appointments(self):
+    # {'name': appointment object}
+    # appointment object has self.date, self.time, self.customer
+    # customer is a seperate object
+
+        for appointment in self.appointments:
+            appointment_object = self.appointments[appointment]
+            # insert customer info into the treeview
+            self.appointments_table.insert(
+                "",
+                "end",
+                values= (
+                    appointment_object.date,
+                    appointment_object.time, 
+                    appointment,
+                    appointment_object.service,
+                    appointment_object.stylist
+                )
+        )
+            
+    def display_new_appointment(self, appointment):
+
+        # when logging in a new appointment,
+        # add the new customer at the end of the treeview
+        self.appointments_table.insert(
+                "",
+                "end",
+                values=(
+                    appointment.date,
+                    appointment.time,
+                    appointment.customer.name, 
+                    appointment.service,
+                    appointment.stylist
+                )
+        )
+
