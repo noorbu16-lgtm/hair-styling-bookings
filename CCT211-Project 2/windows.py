@@ -1,4 +1,4 @@
-from tkinter import Frame, Button
+from tkinter import Frame, Button, Entry, Label, messagebox
 from tkinter import ttk
 from database import Database
 
@@ -21,10 +21,40 @@ class Customer_Window(Frame):
         self.customers_table.pack(fill="both", expand=True)
 
         # display customers
+        self.display_customers() 
+
+        # label for customer id
+        self.id_label = Label(self, text="Enter Customer ID:")
+        self.id_label.pack()
+
+        # entry for customer id
+        self.id_entry = Entry(self)
+        self.id_entry.pack()
+
+        # delete customer buttom
+        self.delete_button = Button(
+            self,
+            text="Delete Customer",
+            command=self.customer_delete
+        )
+        self.delete_button.pack()
+
+    def customer_delete(self):
+
+        # get customer id entered by user
+        customer_id = self.id_entry.get()
+        
+        # delete that customer from the database
+        self.database.delete_customer(customer_id)
+
+        # refresh customers
         self.display_customers()
 
-
     def display_customers(self):
+
+        # delete existing rows
+        for row in self.customers_table.get_children():
+            self.customers_table.delete(row)
 
         customers = self.database.load_customers()
 
