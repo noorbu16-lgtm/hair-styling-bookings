@@ -17,7 +17,7 @@ class Window:
 
         self.customer_database = Database()
         # to ensure that impossible appointments can't be made
-        self.all_appointments = {}
+        self.all_appointments = []
 
         mainframe = Frame(master)
         mainframe.pack()
@@ -271,11 +271,11 @@ class Window:
                                       customer_service, customer_style)
             already_booked = False
 
-            for appointment in self.all_appointments.values():
+            for appoint in self.all_appointments:
                 if (
-                    customer_style == appointment.stylist
-                    and appointment_date == appointment.date
-                    and date_time == appointment.time
+                    customer_style == appoint.stylist
+                    and appointment_date == appoint.date
+                    and date_time == appoint.time
                 ):
                     messagebox.showwarning(
                         "an appointment cannot be made "
@@ -291,9 +291,8 @@ class Window:
                     self.customer_database.add_customer(customer)
                     self.customer_screen.display_new_customer(customer)
 
-                self.all_appointments[customer_name] = appointment
-                self.view_appointment_screen.display_new_appointment(
-                    appointment)
+                self.all_appointments.append(appointment)
+                self.view_appointment_screen.display_appointments()
 
                 self.frame1.tkraise()
 
