@@ -104,7 +104,46 @@ class Appointment_Window(Frame):
  
         self.appointments_table.pack(fill="both", expand=True)
 
+        # label for customer name
+        self.id_label = Label(self, text="Enter Customer name:")
+        self.id_label.pack()
+
+        # entry for customer name
+        self.id_entry = Entry(self)
+        self.id_entry.pack()
+
+        # label for date
+        self.appointment_label = Label(self, text="Enter Appointment date in the following format:")
+        self.appointment_label2 = Label(self, text="January 1 2000")
+        
+        self.appointment_label.pack()
+        self.appointment_label2.pack()
+
+        # entry for customer name
+        self.appointment_entry = Entry(self)
+        self.appointment_entry.pack()
+
+        # delete appointment button
+        self.delete_button = Button(
+            self,
+            text="Delete Appointment",
+            command=self.appointment_delete
+        )
+        self.delete_button.pack()
+
         # display appointments
+        self.display_appointments()
+
+    def appointment_delete(self):
+
+        # get customer's name entered by user
+        name = self.id_entry.get()
+        date = self.appointment_entry.get()
+        
+        # delete that customer from the database
+        self.delete_appointment(name, date)
+
+        # refresh customers
         self.display_appointments()
 
 
@@ -112,6 +151,9 @@ class Appointment_Window(Frame):
     # {'name': appointment object}
     # appointment object has self.date, self.time, self.customer
     # customer is a seperate object
+
+        # so the tree wont duplicate rows
+        self.clear_appointments()
 
         for appointment in self.appointments:
             appointment_object = self.appointments[appointment]
@@ -143,4 +185,28 @@ class Appointment_Window(Frame):
                     appointment.stylist
                 )
         )
+        
+    def delete_appointment(self, name, date):
+        # check each appointment
+        # find the appointment we want to delete
+
+        new_appointments = self.appointments.copy()
+        # contans all the appointments that aren't the one we want to delete
+        existing_appointments = {}
+
+        # add all the appointments that aren't the deleted one in existing_appointments
+        for appointment in new_appointments:
+            # if it's not the appointment, add it
+            if not (name == appointment and date.split() == new_appointments[appointment].date):
+                existing_appointments[appointment] = new_appointments[appointment]
+
+        # create a new dictionary without the deleted appointment
+        self.appointments.clear()
+        self.appointments.update(existing_appointments)
+        
+    def clear_appointments(self):
+        # briefly removes all appointments on the table
+        # this is so we can display the new table when deleting an appointment
+        for appointment in self.appointments_table.get_children():
+            self.appointments_table.delete(appointment)
 
