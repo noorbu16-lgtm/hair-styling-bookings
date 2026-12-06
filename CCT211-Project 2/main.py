@@ -248,9 +248,14 @@ class Window:
 
             if already_booked == False:
                 print("your appointment has been created!")
-                self.customer_database.add_customer(customer)
+                
+                # don't re-add their name on the customer's table if they are
+                # a returning customer
+                if not self.returning_customer:
+                    self.customer_database.add_customer(customer)
+                    self.customer_screen.display_new_customer(customer)
+                    
                 self.all_appointments[customer_name] = appointment
-                self.customer_screen.display_new_customer(customer)
                 self.view_appointment_screen.display_new_appointment(appointment)
 
                 self.frame1.tkraise()
