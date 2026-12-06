@@ -3,6 +3,8 @@ from tkinter import ttk
 from database import Database
 
 # window to display customer info
+
+
 class Customer_Window(Frame):
     def __init__(self, window):
         super().__init__(window)
@@ -10,18 +12,19 @@ class Customer_Window(Frame):
         self.database = Database()
         # Treeview
         self.customers_table = ttk.Treeview(self,
-                                  columns=["ID", "Name", "Email", "Phone"] 
-                                  )
+                                            columns=[
+                                                "ID", "Name", "Email", "Phone"]
+                                            )
         # coloumn headings
         self.customers_table.heading("ID", text="ID")
         self.customers_table.heading("Name", text="Name")
         self.customers_table.heading("Email", text="Email")
         self.customers_table.heading("Phone", text="Phone")
- 
+
         self.customers_table.pack(fill="both", expand=True)
 
         # display customers
-        self.display_customers() 
+        self.display_customers()
 
         # label for customer id
         self.id_label = Label(self, text="Enter Customer ID:")
@@ -43,7 +46,7 @@ class Customer_Window(Frame):
 
         # get customer id entered by user
         customer_id = self.id_entry.get()
-        
+
         # delete that customer from the database
         self.database.delete_customer(customer_id)
 
@@ -66,24 +69,26 @@ class Customer_Window(Frame):
                 values=(
                     customer.id,
                     customer.name,
-                    customer.email, 
+                    customer.email,
                     customer.number
                 )
-        )
-            
+            )
+
     def display_new_customer(self, customer):
         # when logging in a new appointment,
         # add the new customer at the end of the treeview
         self.customers_table.insert(
-                "",
-                "end",
-                values=(
-                    customer.id,
-                    customer.name,
-                    customer.email, 
-                    customer.number
-                )
+            "",
+            "end",
+            values=(
+                customer.id,
+                customer.name,
+                customer.email,
+                customer.number
+            )
         )
+
+
 class Appointment_Window(Frame):
     def __init__(self, window, appointments):
         super().__init__(window)
@@ -92,16 +97,18 @@ class Appointment_Window(Frame):
         self.appointments = appointments
         # Treeview
         # show = "headings" hides the first empty column
-        self.appointments_table = ttk.Treeview(self,
-                                  columns=["Date", "Time", "Customer", "Service", "Stylist"] 
-                                  , show="headings")
+        self.appointments_table = ttk.Treeview(
+            self,
+            columns=["Date", "Time", "Customer", "Service", "Stylist"],
+            show="headings"
+            )
         # coloumn headings
         self.appointments_table.heading("Date", text="Date")
         self.appointments_table.heading("Time", text="Time")
         self.appointments_table.heading("Customer", text="Customer")
         self.appointments_table.heading("Service", text="Service")
         self.appointments_table.heading("Stylist", text="Stylist")
- 
+
         self.appointments_table.pack(fill="both", expand=True)
 
         # label for customer name
@@ -113,9 +120,10 @@ class Appointment_Window(Frame):
         self.id_entry.pack()
 
         # label for date
-        self.appointment_label = Label(self, text="Enter Appointment date in the following format:")
+        self.appointment_label = Label(
+            self, text="Enter Appointment date in the following format:")
         self.appointment_label2 = Label(self, text="January 1 2000")
-        
+
         self.appointment_label.pack()
         self.appointment_label2.pack()
 
@@ -139,18 +147,17 @@ class Appointment_Window(Frame):
         # get customer's name entered by user
         name = self.id_entry.get()
         date = self.appointment_entry.get()
-        
+
         # delete that customer from the database
         self.delete_appointment(name, date)
 
         # refresh customers
         self.display_appointments()
 
-
     def display_appointments(self):
-    # {'name': appointment object}
-    # appointment object has self.date, self.time, self.customer
-    # customer is a seperate object
+        # {'name': appointment object}
+        # appointment object has self.date, self.time, self.customer
+        # customer is a seperate object
 
         # so the tree wont duplicate rows
         self.clear_appointments()
@@ -161,31 +168,31 @@ class Appointment_Window(Frame):
             self.appointments_table.insert(
                 "",
                 "end",
-                values= (
+                values=(
                     appointment_object.date,
-                    appointment_object.time, 
+                    appointment_object.time,
                     appointment,
                     appointment_object.service,
                     appointment_object.stylist
                 )
-        )
-            
+            )
+
     def display_new_appointment(self, appointment):
 
         # when logging in a new appointment,
         # add the new customer at the end of the treeview
         self.appointments_table.insert(
-                "",
-                "end",
-                values=(
-                    appointment.date,
-                    appointment.time,
-                    appointment.customer.name, 
-                    appointment.service,
-                    appointment.stylist
-                )
+            "",
+            "end",
+            values=(
+                appointment.date,
+                appointment.time,
+                appointment.customer.name,
+                appointment.service,
+                appointment.stylist
+            )
         )
-        
+
     def delete_appointment(self, name, date):
         # check each appointment
         # find the appointment we want to delete
@@ -194,16 +201,22 @@ class Appointment_Window(Frame):
         # contans all the appointments that aren't the one we want to delete
         existing_appointments = {}
 
-        # add all the appointments that aren't the deleted one in existing_appointments
+        # add all the appointments that aren't the deleted one in
+        # existing_appointments
         for appointment in new_appointments:
             # if it's not the appointment, add it
-            if not (name == appointment and date.split() == new_appointments[appointment].date):
-                existing_appointments[appointment] = new_appointments[appointment]
+            if not (
+                name == appointment
+                and date.split() == new_appointments[appointment].date
+            ):
+                existing_appointments[appointment] = (
+                    new_appointments[appointment]
+                    )
 
         # create a new dictionary without the deleted appointment
         self.appointments.clear()
         self.appointments.update(existing_appointments)
-        
+
     def clear_appointments(self):
         # briefly removes all appointments on the table
         # this is so we can display the new table when deleting an appointment
