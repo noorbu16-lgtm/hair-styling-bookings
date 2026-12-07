@@ -22,7 +22,7 @@ class Window:
         mainframe = Frame(master)
         mainframe.pack()
 
-        master.title("Salon Name")
+        master.title("Salon App")
         # make the screen 640x480 big
         master.geometry("640x480")
 
