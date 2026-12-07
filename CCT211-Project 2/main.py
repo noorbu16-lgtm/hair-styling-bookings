@@ -30,7 +30,7 @@ class Window:
         # .pack_propagate(False) stops the frame from shrinking or
         # growing around the widgets and forces the frame to be
         # width=640 and height=480.
-        #https://www.tutorialspoint.com/article/how-to-stop
+        # https://www.tutorialspoint.com/article/how-to-stop
         # -tkinter-frame-from-shrinking-to-fit-its-contents
         self.frame1.pack_propagate(False)
         self.frame1.place(x=0, y=0)
