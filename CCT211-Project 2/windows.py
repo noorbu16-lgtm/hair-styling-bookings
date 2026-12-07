@@ -10,7 +10,7 @@ class Customer_Window(Frame):
         super().__init__(window)
 
         self.database = Database()
-        # Treeview
+        # create a Treeview widget
         # https://www.pythontutorial.net/tkinter/tkinter-treeview/
         # show= "headings" creates a Treeview widget without the tree
         # column #0
@@ -55,6 +55,7 @@ class Customer_Window(Frame):
         )
         self.delete_button.pack()
 
+    # to delete a customer from the treeview and csv file
     def customer_delete(self):
 
         # get customer id entered by user
@@ -66,12 +67,14 @@ class Customer_Window(Frame):
         # refresh customers
         self.display_customers()
 
+    # display all the customers registered
     def display_customers(self):
 
         # delete existing rows
         for row in self.customers_table.get_children():
             self.customers_table.delete(row)
 
+        # get all the customers from the file
         customers = self.database.load_customers()
 
         for customer in customers:
@@ -87,6 +90,7 @@ class Customer_Window(Frame):
                 )
             )
 
+    # add a new customer at the end of the treeview
     def display_new_customer(self, customer):
         # when logging in a new appointment,
         # add the new customer at the end of the treeview
@@ -107,6 +111,7 @@ class Appointment_Window(Frame):
         super().__init__(window)
 
         self.database = Database()
+        # a list of Appointment objects
         self.appointments = appointments
 
         # label for total number of appointments scheduled
@@ -176,13 +181,15 @@ class Appointment_Window(Frame):
         # display appointments
         self.display_appointments()
 
+    # to delete an appointment
     def appointment_delete(self):
 
         # get customer's name entered by user
+        # and get the date of the appointment
         name = self.id_entry.get()
         date = self.appointment_entry.get()
 
-        # delete that customer from the database
+        # delete that appointment from the tree and database
         self.delete_appointment(name, date)
 
         # refresh customers
@@ -196,6 +203,7 @@ class Appointment_Window(Frame):
         # so the tree wont duplicate rows
         self.clear_appointments()
 
+        # loop through all appointment objects
         for appoint in self.appointments:
             # insert customer info into the treeview
             self.appointments_table.insert(
@@ -231,9 +239,10 @@ class Appointment_Window(Frame):
     def delete_appointment(self, name, date):
         # check each appointment
         # find the appointment we want to delete
-
+        # update number of appointments
         self.total_appointments_label.config(text=f"Total number of appointments: {self.get_total_appointments()}")
 
+        # create a copy of self.appointments in case of aliasing
         new_appointments = self.appointments.copy()
         # contans all the appointments that aren't the one we want to delete
         existing_appointments = []
@@ -254,10 +263,12 @@ class Appointment_Window(Frame):
         self.appointments = self.appointments + existing_appointments
 
     def clear_appointments(self):
-        # briefly removes all appointments on the table
-        # this is so we can display the new table when deleting an appointment
+        # removes all appointments on the table
+        # this is so we can display a table with new information
+        # when deleting an appointment
         for appoint in self.appointments_table.get_children():
             self.appointments_table.delete(appoint)
 
     def get_total_appointments(self):
+        # get the total number of appointments scheduled
         return len(self.appointments)
