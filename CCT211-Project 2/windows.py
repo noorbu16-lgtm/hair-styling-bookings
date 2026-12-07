@@ -1,4 +1,4 @@
-from tkinter import Frame, Button, Entry, Label, messagebox
+from tkinter import Frame, Button, Entry, Label
 from tkinter import ttk
 from database import Database
 
