@@ -1,8 +1,3 @@
-import os
-from tkinter import Label, Frame, Button, Tk, Menu
-from PIL import Image
-
-
 class Customer:
     def __init__(self, id, name, email, number):
         self.id = id
