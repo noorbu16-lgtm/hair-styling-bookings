@@ -15,4 +15,3 @@ class Appointment:
         # change the appointment time
         self.time = new_time
 
-
