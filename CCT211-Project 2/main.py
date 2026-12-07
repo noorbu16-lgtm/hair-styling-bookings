@@ -1,6 +1,5 @@
 from tkinter import ttk
 from tkinter import Label, Frame, Button, Tk, Checkbutton, Entry, messagebox
-from PIL import Image
 from appointments import Appointment
 from customers import Customer
 from database import Database
@@ -151,7 +150,6 @@ class Window:
         self.email_entry = Entry(self.frame2)
         self.email_entry.pack()
 
-
         # label that tells the user to enter in the customer's phone number
         self.phone_label = Label(self.frame2, text="Phone Number",
                                  font=("Arial", 7))
@@ -161,9 +159,11 @@ class Window:
 
         # label that asks the user to provide appointment details of
         # the customer
-        self.details_label = Label(self.frame2,
-                                    text="Appointment Details",
-                                    font=("Arial", 8))
+        self.details_label = Label(
+            self.frame2,
+            text="Appointment Details",
+            font=("Arial", 8)
+            )
         self.details_label.pack()
 
         # label that tells the user to input the service the customer
@@ -176,8 +176,11 @@ class Window:
         self.service_values = ["Haircut and Trim", "Colour",
                                "Wash and Blow dry", "Styling"]
 
-        self.service_combo = ttk.Combobox(self.frame2, values=self.service_values,
-                                  state="readonly")
+        self.service_combo = ttk.Combobox(
+            self.frame2,
+            values=self.service_values,
+            state="readonly"
+            )
         self.service_combo.pack()
 
         # label that tells the user to input which stylist is assigned
@@ -210,7 +213,7 @@ class Window:
                            "10", "11", "12", "13", "14", "15", "16", "17",
                            "18", "19", "20", "21", "22", "23", "24", "25",
                            "26", "27", "28", "29", "30", "31"]
-        
+
         # user has to choose a day in the month
         self.day_combo = ttk.Combobox(self.frame2, values=self.day_values,
                                       state="readonly")
@@ -220,7 +223,7 @@ class Window:
                             "2016", "2017", "2018", "2019", "2020",
                             "2021", "2022", "2023", "2024", "2025",
                             "2026", "2027"]
-        
+
         # user has to choose a year
         self.year_combo = ttk.Combobox(self.frame2, values=self.year_values,
                                        state="readonly")
@@ -284,7 +287,7 @@ class Window:
         self.returning_customer = False
 
     def confirm_appointment(self):
-        # create an appointment after clicking the confirm 
+        # create an appointment after clicking the confirm
         # appointment button
 
         # get the text entered in the entry boxes
@@ -331,7 +334,7 @@ class Window:
                 customer_number)
             appointment = Appointment(appointment_date, date_time, customer,
                                       customer_service, customer_style)
-            
+
             # if there's already an appointment at this specific time
             # and date with the same stylist
             already_booked = False
@@ -349,9 +352,11 @@ class Window:
                     # https://www.geeksforgeeks.org/python/python
                     # -tkinter-messagebox-widget/
                     # show this if the slot isn't available
-                    messagebox.showwarning("show warning",
+                    messagebox.showwarning(
+                        "show warning",
                         "an appointment cannot be made "
-                        "since this slot is already taken.")
+                        "since this slot is already taken."
+                        )
                     already_booked = True
 
             # if the slot is available
@@ -362,7 +367,10 @@ class Window:
                 # -tkinter-messagebox-widget/
                 # let the user know an appointment has been successfully
                 # made.
-                messagebox.showinfo("show info", "An appointment has been created!") 
+                messagebox.showinfo(
+                    "show info",
+                    "An appointment has been created!"
+                    )
 
                 # don't re-add their name on the customer's table if they are
                 # a returning customer
