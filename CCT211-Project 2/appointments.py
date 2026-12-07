@@ -3,7 +3,7 @@ class Appointment:
 
         self.date = date # ["month", "date", "year"]
         self.time = time
-        self.customer = customer # a customer object
+        self.customer = customer # a Customer object
         self.service = service
         self.stylist = stylist
 
