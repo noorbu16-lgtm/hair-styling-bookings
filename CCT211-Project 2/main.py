@@ -1,8 +1,5 @@
-import os
-import tkinter as tk
 from tkinter import ttk
 from tkinter import Label, Frame, Button, Tk, Checkbutton, Entry, messagebox
-from PIL import Image
 from appointments import Appointment
 from customers import Customer
 from database import Database
