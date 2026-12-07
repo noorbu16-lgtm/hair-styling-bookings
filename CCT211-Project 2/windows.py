@@ -95,6 +95,10 @@ class Appointment_Window(Frame):
 
         self.database = Database()
         self.appointments = appointments
+
+        # label for total number of appointments scheduled
+        self.total_appointments_label = Label(self,
+                                            text=f"Total number of appointments: {self.get_total_appointments()}")
         # Treeview
         # show = "headings" hides the first empty column
         self.appointments_table = ttk.Treeview(
@@ -110,6 +114,9 @@ class Appointment_Window(Frame):
         self.appointments_table.heading("Stylist", text="Stylist")
 
         self.appointments_table.pack(fill="both", expand=True)
+
+        # label for number of appointments
+        self.total_appointments_label.pack()
 
         # label for customer name
         self.id_label = Label(self, text="Enter Customer name:")
@@ -155,25 +162,24 @@ class Appointment_Window(Frame):
         self.display_appointments()
 
     def display_appointments(self):
-        # {'name': appointment object}
-        # appointment object has self.date, self.time, self.customer
-        # customer is a seperate object
+
+        # update total number of appointments
+        self.total_appointments_label.config(text=f"Total number of appointments: {self.get_total_appointments()}")
 
         # so the tree wont duplicate rows
         self.clear_appointments()
 
-        for appointment in self.appointments:
-            appointment_object = self.appointments[appointment]
+        for appoint in self.appointments:
             # insert customer info into the treeview
             self.appointments_table.insert(
                 "",
                 "end",
                 values=(
-                    appointment_object.date,
-                    appointment_object.time,
-                    appointment,
-                    appointment_object.service,
-                    appointment_object.stylist
+                    appoint.date,
+                    appoint.time,
+                    appoint.customer.name,
+                    appoint.service,
+                    appoint.stylist
                 )
             )
 
@@ -181,6 +187,8 @@ class Appointment_Window(Frame):
 
         # when logging in a new appointment,
         # add the new customer at the end of the treeview
+        # update total appointments label
+        self.total_appointments_label.config(text=f"Total number of appointments: {self.get_total_appointments()}")
         self.appointments_table.insert(
             "",
             "end",
@@ -197,29 +205,33 @@ class Appointment_Window(Frame):
         # check each appointment
         # find the appointment we want to delete
 
+        self.total_appointments_label.config(text=f"Total number of appointments: {self.get_total_appointments()}")
+
         new_appointments = self.appointments.copy()
         # contans all the appointments that aren't the one we want to delete
-        existing_appointments = {}
+        existing_appointments = []
 
         # add all the appointments that aren't the deleted one in
         # existing_appointments
-        for appointment in new_appointments:
+        for appoint in new_appointments:
             # if it's not the appointment, add it
             if not (
-                name == appointment
-                and date.split() == new_appointments[appointment].date
+                name == appoint.customer.name
+                and date.split() == appoint.date
             ):
-                existing_appointments[appointment] = (
-                    new_appointments[appointment]
-                    )
+                existing_appointments.append(appoint)
 
         # create a new dictionary without the deleted appointment
+        # https://www.geeksforgeeks.org/python/python-list-clear-meth
         self.appointments.clear()
-        self.appointments.update(existing_appointments)
+        self.appointments = self.appointments + existing_appointments
 
     def clear_appointments(self):
         # briefly removes all appointments on the table
         # this is so we can display the new table when deleting an appointment
-        for appointment in self.appointments_table.get_children():
-            self.appointments_table.delete(appointment)
+        for appoint in self.appointments_table.get_children():
+            self.appointments_table.delete(appoint)
+
+    def get_total_appointments(self):
+        return len(self.appointments)
 
