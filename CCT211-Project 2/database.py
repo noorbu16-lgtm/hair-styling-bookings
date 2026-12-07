@@ -2,6 +2,7 @@ import csv
 from customers import Customer
 import random
 
+
 class Database:
     def __init__(self):
         self.customer_file = "customers.csv"
@@ -36,7 +37,7 @@ class Database:
                 self.total_customers.append(customer)
 
             return customers
-        
+
     # add customers
     def add_customer(self, customer):
 
@@ -52,14 +53,14 @@ class Database:
 
     def customer_id(self):
         # creates a random unique number as an id
-        id = str(random.randint(1,1000))
+        id = str(random.randint(1, 1000))
 
         # checks if that id already exists
         if id in self.all_ids:
             # if it does, create new ids until a
             # a unique one is created
             while id in self.all_ids:
-                id = str(random.randint(1,1000))
+                id = str(random.randint(1, 1000))
 
         # add the id to the ids list
         self.all_ids.append(id)
@@ -74,11 +75,15 @@ class Database:
         # read the csv file
         with open(self.customer_file, "w", newline="") as file:
 
-            writer = csv.DictWriter(file, fieldnames=["id", "name", "email", "number"])
+            writer = csv.DictWriter(
+                file,
+                fieldnames=["id", "name", "email", "number"]
+                )
             writer.writeheader()
             # check each customer
             for customer in customers:
-                # keep the customers that dont have same id as the one we want to delete
+                # keep the customers that dont have same
+                # id as the one we want to delete
                 if customer.id != customer_id:
 
                     writer.writerow({
