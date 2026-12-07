@@ -11,16 +11,29 @@ class Customer_Window(Frame):
 
         self.database = Database()
         # Treeview
+        # https://www.pythontutorial.net/tkinter/tkinter-treeview/
+        # show= "headings" creates a Treeview widget without the tree
+        # column #0 because the first column was showing up empty
+        # for some reason
         self.customers_table = ttk.Treeview(self,
                                             columns=[
-                                                "ID", "Name", "Email", "Phone"]
-                                            )
+                                                "ID", "Name", "Email", "Phone"],
+                                             show="headings")
         # coloumn headings
+        # https://www.pythontutorial.net/tkinter/tkinter-treeview/
+        # .column was used to help define column widths
+        # to make sure they all fit on the frame properly
         self.customers_table.heading("ID", text="ID")
-        self.customers_table.heading("Name", text="Name")
-        self.customers_table.heading("Email", text="Email")
-        self.customers_table.heading("Phone", text="Phone")
+        self.customers_table.column("ID", width=40)
 
+        self.customers_table.heading("Name", text="Name")
+        self.customers_table.column("Name", width=40)
+
+        self.customers_table.heading("Email", text="Email")
+        self.customers_table.column("Email", width=40)
+
+        self.customers_table.heading("Phone", text="Phone")
+        self.customers_table.column("Phone", width=40)
         self.customers_table.pack(fill="both", expand=True)
 
         # display customers
@@ -106,12 +119,22 @@ class Appointment_Window(Frame):
             columns=["Date", "Time", "Customer", "Service", "Stylist"],
             show="headings"
             )
-        # coloumn headings
+         # coloumn headings
+        # same sources were used for .column, width=40, and show="headings"
         self.appointments_table.heading("Date", text="Date")
+        self.appointments_table.column("Date", width=40)
+
         self.appointments_table.heading("Time", text="Time")
+        self.appointments_table.column("Time", width=40)
+
         self.appointments_table.heading("Customer", text="Customer")
+        self.appointments_table.column("Customer", width=40)
+
         self.appointments_table.heading("Service", text="Service")
+        self.appointments_table.column("Service", width=40)
+
         self.appointments_table.heading("Stylist", text="Stylist")
+        self.appointments_table.column("Stylist", width=40)
 
         self.appointments_table.pack(fill="both", expand=True)
 
