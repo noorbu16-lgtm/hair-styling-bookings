@@ -113,14 +113,18 @@ class Appointment_Window(Frame):
         self.total_appointments_label = Label(self,
                                             text=f"Total number of appointments: {self.get_total_appointments()}")
         # Treeview
-        # show = "headings" hides the first empty column
+        # https://www.pythontutorial.net/tkinter/tkinter-treeview/
+        # show= "headings" creates a Treeview widget without the tree
+        # column #0
         self.appointments_table = ttk.Treeview(
             self,
             columns=["Date", "Time", "Customer", "Service", "Stylist"],
             show="headings"
             )
-         # coloumn headings
-        # same sources were used for .column, width=40, and show="headings"
+        # coloumn headings
+        # https://www.pythontutorial.net/tkinter/tkinter-treeview/
+        # .column was used to help define column widths
+        # to make sure they all fit on the frame properly
         self.appointments_table.heading("Date", text="Date")
         self.appointments_table.column("Date", width=40)
 
