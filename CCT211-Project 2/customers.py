@@ -4,10 +4,11 @@ class Customer:
         self.name = name
         self.email = email
         self.number = number
-        # whether or not the customer has been hee twice
+        # checks if the customer is a returning customer
         self.again = False
 
     def has_returned(self):
+        # if the customer is a retrning customer
         self.again = True
 
     def update_email(self, new_email):
