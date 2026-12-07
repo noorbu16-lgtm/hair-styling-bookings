@@ -27,7 +27,11 @@ class Window:
         master.geometry("640x480")
 
         self.frame1 = Frame(master, width=640, height=480, bg="white")
-        # keep the frame width=640 and height=480
+        # .pack_propagate(False) stops the frame from shrinking or
+        # growing around the widgets and forces the frame to be
+        # width=640 and height=480.
+        #https://www.tutorialspoint.com/article/how-to-stop
+        # -tkinter-frame-from-shrinking-to-fit-its-contents
         self.frame1.pack_propagate(False)
         self.frame1.place(x=0, y=0)
 
@@ -225,9 +229,15 @@ class Window:
         self.frame4.tkraise()
 
     def returning_customer_yes(self):
+        # https://www.geeksforgeeks.org/
+        # python/python-tkinter-checkbutton-widget/
+        # .deselect() automatically turns off a checkbutton
         self.checkbutton_no.deselect()
 
     def returning_customer_no(self):
+        # https://www.geeksforgeeks.org/
+        # python/python-tkinter-checkbutton-widget/
+        # .deselect() automatically turns off a checkbutton
         self.checkbutton_yes.deselect()
 
     def confirm_appointment(self):
