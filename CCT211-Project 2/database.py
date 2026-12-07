@@ -1,19 +1,26 @@
 import csv
 from customers import Customer
-
+import random
 
 class Database:
     def __init__(self):
         self.customer_file = "customers.csv"
+        # keep track of all customer ids so they can't
+        # be repeated
+        self.all_ids = []
+        # keep track of # of customers to display
+        self.total_customers = []
 
     def load_customers(self):
         customers = []
+        self.all_ids = []
 
         with open(self.customer_file, "r", newline="") as file:
             reader = csv.DictReader(file)
             # go through each customer
             for row in reader:
                 # create customer object
+                self.all_ids.append(row["id"])
                 customer = Customer(
                     row["id"],
                     row["name"],
@@ -23,14 +30,18 @@ class Database:
 
                 # add customer object to list
                 customers.append(customer)
+                self.total_customers.append(customer)
+
 
             return customers
-
+        
     # add customers
     def add_customer(self, customer):
 
+
         with open(self.customer_file, "a", newline="") as file:
             writer = csv.writer(file)
+
             writer.writerow([
                 customer.id,
                 customer.name,
@@ -39,11 +50,12 @@ class Database:
 
     def customer_id(self):
         # gets the last row number
-        id = 0
-        with open(self.customer_file, "r", newline="") as file:
-            reader = csv.reader(file)
-            for row in reader:
-                id += 1
+        id = str(random.randint(1,1000))
+        if id in self.all_ids:
+            while id in self.all_ids:
+                id = str(random.randint(1,1000))
+
+        self.all_ids.append(id)
 
         return id
 
@@ -54,15 +66,11 @@ class Database:
 
         with open(self.customer_file, "w", newline="") as file:
 
-            writer = csv.DictWriter(
-                file,
-                fieldnames=["id", "name", "email", "number"]
-                )
+            writer = csv.DictWriter(file, fieldnames=["id", "name", "email", "number"])
             writer.writeheader()
             # check each customer
             for customer in customers:
-                # keep the customers that don't
-                # have same id as the one we want to delete
+                # keep the customers that dont have same id as the one we want to delete
                 if customer.id != customer_id:
 
                     writer.writerow({
@@ -71,3 +79,16 @@ class Database:
                         "email": customer.email,
                         "number": customer.number
                     })
+
+    def get_total_num_customers(self):
+        # shows how many customers are registered
+        all_customers = 0
+        with open(self.customer_file, "r", newline="") as file:
+            reader = csv.DictReader(file)
+            # go through each customer
+            for row in reader:
+                all_customers += 1
+
+        return all_customers
+
+
