@@ -1,6 +1,4 @@
-# hair-styling-bookings
-
-A program that stores customer hair styling appointments
+A program that stores customer hair styling appointments.
  
 Files:
 main
@@ -10,16 +8,12 @@ windows
 database
 
 persistence:
-Put customer and appointments into csv files
-
-For organization:
-Should have a test to ensure application works as intended
-Have doc that explains what the application does
+Store customer information in a csv file.
 
 Sources:
 For PEP8 compliance:
-Autopep8: to comply with PEP8
-Pycodestyle: to check for PEP8 errors
+Autopep8: to comply with PEP8.
+Pycodestyle: to check for PEP8 errors.
 Documentation(Autopep8): https://pypi.org/project/autopep8/ 
 Documentation (Pycodestyle): https://pycodestyle.pycqa.org/en/latest/intro.html#example-usage-and-output 
 
