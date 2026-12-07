@@ -17,7 +17,7 @@ Should have a test to ensure application works as intended
 Have doc that explains what the application does
 
 Sources:
-For pep8 compliance:
+For PEP8 compliance:
 Autopep8: to comply with PEP8
 Pycodestyle: to check for PEP8 errors
 Documentation(Autopep8): https://pypi.org/project/autopep8/ 
