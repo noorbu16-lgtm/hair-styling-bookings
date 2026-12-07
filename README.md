@@ -23,6 +23,8 @@ Pycodestyle: to check for PEP8 errors
 Documentation(Autopep8): https://pypi.org/project/autopep8/ 
 Documentation (Pycodestyle): https://pycodestyle.pycqa.org/en/latest/intro.html#example-usage-and-output 
 
+Note: GitHub kept removing the blank line at the end of the python files for PEP8.
+
 Sources for code used outside of class:
 
 Pack_propagate
