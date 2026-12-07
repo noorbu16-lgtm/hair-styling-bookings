@@ -14,3 +14,5 @@ class Appointment:
     def change_time(self, new_time):
         # change the appointment time
         self.time = new_time
+
+
