@@ -2,6 +2,7 @@ import os
 from tkinter import Label, Frame, Button, Tk, Menu
 from PIL import Image
 
+
 class Customer:
     def __init__(self, id, name, email, number):
         self.id = id
@@ -21,4 +22,3 @@ class Customer:
     def update_number(self, new_number):
         # changing number
         self.number = new_number
-   
