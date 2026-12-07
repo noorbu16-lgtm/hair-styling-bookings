@@ -3,10 +3,10 @@
 A program that stores customer hair styling appointments
  
 Files:
-Main
-Customers
-Appointments
-Windows
+main
+customers
+appointments
+windows
 database
 
 persistence:
