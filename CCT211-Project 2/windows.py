@@ -15,10 +15,11 @@ class Customer_Window(Frame):
         # show= "headings" creates a Treeview widget without the tree
         # column #0 because the first column was showing up empty
         # for some reason
-        self.customers_table = ttk.Treeview(self,
-                                            columns=[
-                                                "ID", "Name", "Email", "Phone"],
-                                             show="headings")
+        self.customers_table = ttk.Treeview(
+            self,
+            columns=["ID", "Name", "Email", "Phone"],
+            show="headings"
+                )
         # coloumn headings
         # https://www.pythontutorial.net/tkinter/tkinter-treeview/
         # .column was used to help define column widths
@@ -110,8 +111,11 @@ class Appointment_Window(Frame):
         self.appointments = appointments
 
         # label for total number of appointments scheduled
-        self.total_appointments_label = Label(self,
-                                            text=f"Total number of appointments: {self.get_total_appointments()}")
+        self.total_appointments_label = Label(
+            self,
+            text=f"Total number of appointments "
+            f"{self.get_total_appointments()}"
+            )
         # Treeview
         # https://www.pythontutorial.net/tkinter/tkinter-treeview/
         # show= "headings" creates a Treeview widget without the tree
@@ -191,7 +195,9 @@ class Appointment_Window(Frame):
     def display_appointments(self):
 
         # update total number of appointments
-        self.total_appointments_label.config(text=f"Total number of appointments: {self.get_total_appointments()}")
+        self.total_appointments_label.config(
+            text=f"Total number of appointments: "
+            f"{self.get_total_appointments()}")
 
         # so the tree wont duplicate rows
         self.clear_appointments()
@@ -215,7 +221,9 @@ class Appointment_Window(Frame):
         # when logging in a new appointment,
         # add the new customer at the end of the treeview
         # update total appointments label
-        self.total_appointments_label.config(text=f"Total number of appointments: {self.get_total_appointments()}")
+        self.total_appointments_label.config(
+            text=f"Total number of appointments: "
+            f"{self.get_total_appointments()}")
         self.appointments_table.insert(
             "",
             "end",
@@ -232,7 +240,9 @@ class Appointment_Window(Frame):
         # check each appointment
         # find the appointment we want to delete
 
-        self.total_appointments_label.config(text=f"Total number of appointments: {self.get_total_appointments()}")
+        self.total_appointments_label.config(
+            text=f"Total number of appointments: "
+            f"{self.get_total_appointments()}")
 
         new_appointments = self.appointments.copy()
         # contans all the appointments that aren't the one we want to delete
@@ -261,4 +271,3 @@ class Appointment_Window(Frame):
 
     def get_total_appointments(self):
         return len(self.appointments)
-
