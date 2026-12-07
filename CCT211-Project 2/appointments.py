@@ -1,15 +1,16 @@
 class Appointment:
-    def __init__(self, date, time, customer, service, stylist, extra):
+    def __init__(self, date, time, customer, service, stylist):
 
-        self.date = date
+        self.date = date # ["month", "date", "year"]
         self.time = time
-        self.customer = customer
+        self.customer = customer # a customer object
         self.service = service
         self.stylist = stylist
-        self.extra = extra
 
     def change_date(self, new_date):
+        # change the appointment date
         self.date = new_date
 
     def change_time(self, new_time):
+        # change the appointment time
         self.time = new_time
