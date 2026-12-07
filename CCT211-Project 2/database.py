@@ -1,6 +1,7 @@
 import csv
 from customers import Customer
 
+
 class Database:
     def __init__(self):
         self.customer_file = "customers.csv"
@@ -28,7 +29,6 @@ class Database:
     # add customers
     def add_customer(self, customer):
 
-
         with open(self.customer_file, "a", newline="") as file:
             writer = csv.writer(file)
             writer.writerow([
@@ -47,19 +47,22 @@ class Database:
 
         return id
 
-
-  # deleting customers
+    # deleting customers
     def delete_customer(self, customer_id):
 
         customers = self.load_customers()
 
         with open(self.customer_file, "w", newline="") as file:
 
-            writer = csv.DictWriter(file, fieldnames=["id", "name", "email", "number"])
+            writer = csv.DictWriter(
+                file,
+                fieldnames=["id", "name", "email", "number"]
+                )
             writer.writeheader()
             # check each customer
             for customer in customers:
-                # keep the customers that dont have same id as the one we want to delete
+                # keep the customers that don't
+                # have same id as the one we want to delete
                 if customer.id != customer_id:
 
                     writer.writerow({
@@ -68,12 +71,3 @@ class Database:
                         "email": customer.email,
                         "number": customer.number
                     })
-
-
-
-           
-           
-
-
-
-
